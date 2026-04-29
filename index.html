@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün SKT Kontrol</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+            transition: 0.3s;
+        }
+
+        .box {
+            padding: 20px;
+            border-radius: 12px;
+            display: inline-block;
+            min-width: 250px;
+            font-size: 20px;
+        }
+
+        .green {
+            background: #d4f8d4;
+            color: #1b5e20;
+        }
+
+        .yellow {
+            background: #fff6c2;
+            color: #8a6d00;
+        }
+
+        .red {
+            background: #ffd6d6;
+            color: #8b0000;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Ürün Bilgisi</h2>
+<div id="sonuc" class="box"></div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const skt = params.get("skt");
+const sonuc = document.getElementById("sonuc");
+
+if (!skt) {
+    sonuc.innerText = "? Veri gelmedi!";
+    sonuc.className = "box red";
+} else {
+
+    const bugun = new Date();
+    const sktTarih = new Date(skt);
+
+    const fark = Math.ceil((sktTarih - bugun) / (1000 * 60 * 60 * 24));
+
+    if (fark > 5) {
+        sonuc.innerText = "?? Ürün güvenli\nKalan gün: " + fark;
+        sonuc.className = "box green";
+
+    } else if (fark >= 0 && fark <= 5) {
+        sonuc.innerText = "?? Dikkat! Son günlere girildi\nKalan gün: " + fark;
+        sonuc.className = "box yellow";
+
+    } else {
+        sonuc.innerText = "?? Ürünün süresi geçmiþ!\nGeçen gün: " + Math.abs(fark);
+        sonuc.className = "box red";
+    }
+}
+</script>
+
+</body>
+</html>
